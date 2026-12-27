@@ -1,0 +1,1196 @@
+/* Evo-Plane Static Portal Stylesheet (Optic-Resonance web-and-editorial · S5 Obsidian + S1 Porcelain) */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background-color: var(--optic-bg);
+  background-image:
+    radial-gradient(circle at 18% 8%, rgba(56, 189, 248, 0.14), transparent 36%),
+    radial-gradient(circle at 84% 12%, rgba(168, 85, 247, 0.12), transparent 34%),
+    var(--optic-bg-gradient);
+  background-attachment: fixed;
+  color: var(--optic-text-primary);
+  font-family: var(--optic-font-sans);
+  font-size: var(--optic-font-body);
+  line-height: var(--optic-leading-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-optic-theme="porcelain"] body {
+  background-image:
+    radial-gradient(circle at 18% 8%, rgba(2, 132, 199, 0.08), transparent 38%),
+    radial-gradient(circle at 84% 12%, rgba(168, 85, 247, 0.05), transparent 34%),
+    var(--optic-bg-gradient);
+}
+
+:focus-visible {
+  outline: var(--optic-focus-ring);
+  outline-offset: var(--optic-focus-ring-offset);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ===== Subtle Technical Dot Backdrop ===== */
+.ep-backdrop-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.11) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+}
+
+[data-optic-theme="porcelain"] .ep-backdrop-grid {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+}
+
+/* ===== Typography & Reading Guardrails ===== */
+h1, h2, h3 {
+  margin: 0;
+  text-wrap: balance;
+  letter-spacing: -0.02em;
+  color: var(--optic-text-primary);
+}
+
+p {
+  margin: 0;
+  color: var(--optic-text-secondary);
+  line-height: var(--optic-leading-body);
+  max-width: var(--optic-measure-optimal);
+}
+
+:lang(zh-CN) p,
+:lang(zh) p {
+  max-width: var(--optic-measure-cjk);
+}
+
+.ep-eyebrow {
+  font-family: var(--optic-font-mono);
+  font-size: var(--optic-font-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--optic-accent);
+  text-transform: uppercase;
+}
+
+.ep-mono {
+  font-family: var(--optic-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ep-container {
+  position: relative;
+  z-index: var(--optic-z-base);
+  width: min(1240px, 100%);
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 36px);
+}
+
+/* ===== Sticky Header & Z-Axis Controls ===== */
+.ep-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--optic-z-drawer);
+  padding-top: var(--optic-sat);
+  background: var(--optic-surface);
+  border-bottom: 1px solid var(--optic-border);
+  backdrop-filter: var(--optic-blur-md);
+  -webkit-backdrop-filter: var(--optic-blur-md);
+}
+
+.ep-header-inner {
+  width: min(1240px, 100%);
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 36px);
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ep-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  min-width: 44px;
+  color: var(--optic-text-primary);
+  text-decoration: none;
+  font-family: var(--optic-font-mono);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.ep-brand img {
+  width: 28px;
+  height: 28px;
+  aspect-ratio: 1 / 1;
+  border-radius: 7px;
+  display: block;
+}
+
+.ep-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ep-nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: 12px;
+  border-radius: var(--optic-radius-sm);
+  color: var(--optic-text-secondary);
+  text-decoration: none;
+  font-size: var(--optic-font-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color var(--optic-dur-instant) var(--optic-ease-cinematic),
+              background-color var(--optic-dur-instant) var(--optic-ease-cinematic);
+}
+
+.ep-nav-link:hover,
+.ep-nav-link.is-active {
+  color: var(--optic-text-primary);
+  background-color: var(--optic-surface-hover);
+}
+
+.ep-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ep-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: 12px;
+  border-radius: var(--optic-radius-sm);
+  border: 1px solid var(--optic-border);
+  background: var(--optic-surface);
+  color: var(--optic-text-primary);
+  font-family: var(--optic-font-mono);
+  font-size: var(--optic-font-xs);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: border-color var(--optic-dur-instant) var(--optic-ease-cinematic),
+              transform var(--optic-dur-micro) var(--optic-ease-spring),
+              background-color var(--optic-dur-instant) var(--optic-ease-cinematic);
+}
+
+.ep-ctrl-btn:hover {
+  border-color: var(--optic-accent);
+  background-color: var(--optic-surface-hover);
+}
+
+.ep-ctrl-btn:active {
+  transform: scale(var(--optic-press-scale));
+}
+
+.ep-menu-btn {
+  display: none;
+}
+
+/* ===== Mobile Drawer (Z-Index 200 + Scrim + inert) ===== */
+.ep-drawer-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  background: var(--optic-z-scrim);
+  backdrop-filter: var(--optic-blur-sm);
+  -webkit-backdrop-filter: var(--optic-blur-sm);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--optic-dur-exit) var(--optic-ease-exit);
+}
+
+.ep-drawer-scrim.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity var(--optic-dur-enter) var(--optic-ease-cinematic);
+}
+
+.ep-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(300px, 86vw);
+  z-index: var(--optic-z-modal);
+  padding: calc(16px + var(--optic-sat)) 18px calc(20px + var(--optic-sab));
+  background: var(--optic-bg);
+  border-left: 1px solid var(--optic-border);
+  box-shadow: var(--optic-elevation-3);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transform: translateX(100%);
+  transition: transform var(--optic-dur-exit) var(--optic-ease-exit);
+}
+
+.ep-drawer.is-open {
+  transform: translateX(0);
+  transition: transform var(--optic-dur-enter) var(--optic-ease-cinematic);
+}
+
+.ep-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--optic-border);
+}
+
+.ep-drawer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-block: 8px;
+}
+
+.ep-drawer-links .ep-nav-link {
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.ep-drawer-controls {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--optic-border);
+}
+
+/* ===== Buttons ===== */
+.ep-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  min-width: 44px;
+  padding-inline: 20px;
+  border-radius: var(--optic-radius-md);
+  border: 1px solid var(--optic-border);
+  background: var(--optic-surface);
+  color: var(--optic-text-primary);
+  font-size: var(--optic-font-sm);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform var(--optic-dur-micro) var(--optic-ease-spring),
+              border-color var(--optic-dur-instant) var(--optic-ease-cinematic),
+              box-shadow var(--optic-dur-instant) var(--optic-ease-cinematic);
+}
+
+.ep-btn:hover {
+  border-color: var(--optic-accent);
+  transform: translateY(-2px);
+}
+
+.ep-btn:active {
+  transform: scale(var(--optic-press-scale));
+}
+
+.ep-btn-primary {
+  background: var(--optic-accent);
+  border-color: var(--optic-accent);
+  color: var(--optic-obsidian-bg);
+  box-shadow: var(--optic-glow-cyan);
+}
+
+[data-optic-theme="porcelain"] .ep-btn-primary {
+  color: var(--optic-porcelain-bg);
+  box-shadow: var(--optic-elevation-1);
+}
+
+/* ===== Sections ===== */
+.ep-section {
+  padding-block: clamp(48px, 7vw, 84px);
+}
+
+.ep-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: clamp(24px, 4vw, 40px);
+}
+
+.ep-section-head h2 {
+  font-size: var(--optic-font-h1);
+  line-height: var(--optic-leading-tight);
+}
+
+/* ===== Act 1: Hero Golden Split (L-A2) ===== */
+.ep-hero {
+  padding-block: clamp(40px, 6vw, 72px) clamp(32px, 5vw, 56px);
+}
+
+.ep-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+}
+
+.ep-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ep-hero-copy h1 {
+  font-size: clamp(1.9rem, 2.8vw + 0.9rem, 3.1rem);
+  line-height: 1.22;
+}
+
+.ep-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.ep-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ep-metric-card {
+  padding: 12px 14px;
+  border-radius: var(--optic-radius-md);
+  border: 1px solid var(--optic-border);
+  background: var(--optic-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ep-metric-val {
+  font-family: var(--optic-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--optic-accent);
+}
+
+.ep-metric-label {
+  font-size: var(--optic-font-xs);
+  color: var(--optic-text-secondary);
+}
+
+.ep-diag-card {
+  padding: 16px;
+  border-radius: var(--optic-radius-lg);
+  border: 1px solid var(--optic-border);
+  background: var(--optic-surface);
+  box-shadow: var(--optic-elevation-2), var(--optic-glow-cyan);
+  backdrop-filter: var(--optic-blur-md);
+  -webkit-backdrop-filter: var(--optic-blur-md);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+[data-optic-theme="porcelain"] .ep-diag-card {
+  box-shadow: var(--optic-elevation-2);
+}
+
+.ep-diag-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ep-diag-tab {
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: 14px;
+  border-radius: var(--optic-radius-full);
+  border: 1px solid var(--optic-border);
+  background: transparent;
+  color: var(--optic-text-secondary);
+  font-family: var(--optic-font-mono);
+  font-size: var(--optic-font-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--optic-dur-instant) var(--optic-ease-cinematic),
+              background-color var(--optic-dur-instant) var(--optic-ease-cinematic),
+              color var(--optic-dur-instant) var(--optic-ease-cinematic);
+}
+
+.ep-diag-tab.is-active,
+.ep-diag-tab:hover {
+  border-color: var(--optic-accent);
+  color: var(--optic-text-primary);
+  background: var(--optic-surface-hover);
+}
+
+.ep-diag-stage {
+  border-radius: var(--optic-radius-md);
+  overflow: hidden;
+  border: 1px solid var(--optic-border);
+  background: var(--optic-obsidian-bg);
+}
+
+.ep-diag-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 720 / 420;
+  display: block;
+  object-fit: contain;
+}
+
+.ep-diag-caption {
+  font-family: var(--optic-font-mono);
+  font-size: var(--optic-font-xs);
+  color: var(--optic-text-secondary);
+  line-height: 1.5;
+  max-width: 100%;
+}
+
+/* ===== Act 2: Bento Pillars (@container, L-A1) ===== */
+.ep-bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ep-bento-slot {
+  container-type: inline-size;
+}
+
+.ep-pillar-card {
+  height: 100%;
+  padding: 24px;
+  border-radius: var(--optic-radius-lg);
+  border: 1px solid var(--optic-border);
+  background: var(--optic-surface);
+  backdrop-filter: var(--optic-blur-sm);
+  -webkit-backdrop-filter: var(--optic-blur-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform var(--optic-dur-normal) var(--optic-ease-cinematic),
+              border-color var(--optic-dur-instant) var(--optic-ease-cinematic);
+}
+
+.ep-pillar-card:hover {
+  transform: translateY(var(--optic-hover-lift));
+  border-color: var(--optic-accent);
+}
+
+.ep-pillar-tag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: var(--optic-radius-full);
+  border: 1px solid var(--optic-border);
+  font-family: var(--optic-font-mono);
+  font-size: var(--optic-font-xs);
+  color: var(--optic-accent);
+}
+
+.ep-pillar-card h3 {
+  font-size: var(--optic-font-h3);
+  line-height: var(--optic-leading-snug);
+}
+
+@container (max-width: 340px) {
+  .ep-pillar-card {
+    padding: 18px;
+  }
+}
+
+/* ===== Act 3: Evo-UI DSL Gallery (L-A4 Horizontal Rail) ===== */
+.ep-gallery-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ep-gallery-rail {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-block: 6px;
+  padding-inline: 4px;
+  scroll-snap-type: x proximity;
+  mask-image: var(--optic-mask-x-fade);
+  -webkit-mask-image: var(--optic-mask-x-fade);
+}
+
+.ep-pack-pill {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: 16px;
+  border-radius: var(--optic-radius-full);
+  border: 1px solid var(--optic-border);
+  background: var(--optic-surface);
+  color: var(--optic-text-secondary);
+  font-family: var(--optic-font-mono);
+  font-size: var(--optic-font-xs);
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: border-color var(--optic-dur-instant) var(--optic-ease-cinematic),
+              color var(--optic-dur-instant) var(--optic-ease-cinematic),
+              background-color var(--optic-dur-instant) var(--optic-ease-cinematic);
+}
+
+.ep-pack-pill.is-active,
+.ep-pack-pill:hover {
+  border-color: var(--optic-accent);
+  color: var(--optic-text-primary);
+  background: var(--optic-surface-hover);
+}
+
+.ep-gallery-step-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.ep-dsl-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
+  gap: 20px;
+  padding: 22px;
+  border-radius: var(--optic-radius-lg);
+  border: 1px solid var(--optic-border);
+  background: var(--optic-surface);
+  box-shadow: var(--optic-elevation-2);
+}
+
+.ep-dsl-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.ep-dsl-meta h3 {
+  font-family: var(--optic-font-mono);
+  font-size: var(--optic-font-h2);
+  color: var(--optic-accent);
+}
+
+.ep-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border-radius: var(--optic-radius-md);
+  border: 1px solid var(--optic-border);
+  background: var(--optic-surface-hover);
+  font-size: var(--optic-font-sm);
+}
+
+.ep-meta-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ep-meta-key {
+  font-family: var(--optic-font-mono);
+  font-size: var(--optic-font-xs);
+  color: var(--optic-text-secondary);
+}
+
+.ep-meta-val {
+  font-family: var(--optic-font-mono);
+  font-size: var(--optic-font-xs);
+  color: var(--optic-text-primary);
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.ep-tier-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ep-tier-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--optic-radius-sm);
+  border: 1px solid var(--optic-border);
+  font-family: var(--optic-font-mono);
+  font-size: var(--optic-font-xs);
+  color: var(--optic-text-secondary);
+}
+
+.ep-tier-badge.is-lit {
+  border-color: var(--optic-accent);
+  color: var(--optic-text-primary);
+  background: var(--optic-surface-hover);
+}
+
+.ep-code-shell {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--optic-radius-md);
+  border: 1px solid var(--optic-border);
+  background: var(--optic-obsidian-bg);
+  overflow: hidden;
+}
+
+.ep-code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--optic-obsidian-border);
+  font-family: var(--optic-font-mono);
+  font-size: var(--optic-font-xs);
+  color: var(--optic-obsidian-text-secondary);
+}
+
+.ep-code-copy {
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: 12px;
+  border-radius: var(--optic-radius-sm);
+  border: 1px solid var(--optic-obsidian-border);
+  background: var(--optic-obsidian-surface);
+  color: var(--optic-obsidian-text);
+  font-family: var(--optic-font-mono);
+  font-size: var(--optic-font-xs);
+  cursor: pointer;
+}
+
+.ep-code-copy:hover {
+  border-color: var(--optic-cyan);
+}
+
+.ep-code-pre {
+  margin: 0;
+  padding: 16px;
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 360px;
+  font-family: var(--optic-font-mono);
+  font-size: 13px;
+  line-height: 1.62;
+  color: var(--optic-obsidian-text);
+  mask-image: var(--optic-mask-y-fade);
+  -webkit-mask-image: var(--optic-mask-y-fade);
+}
+
+.tok-kw { color: var(--optic-cyan); font-weight: 600; }
+.tok-dir { color: var(--optic-purple); font-weight: 600; }
+.tok-str { color: var(--optic-emerald); }
+.tok-ref { color: var(--optic-amber); }
+.tok-num { color: var(--optic-viz-6); font-variant-numeric: tabular-nums; }
+
+/* ===== Act 4: Zero-Jitter Accordion (C26: 0fr -> 1fr) ===== */
+.ep-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ep-acc-item {
+  border-radius: var(--optic-radius-md);
+  border: 1px solid var(--optic-border);
+  background: var(--optic-surface);
+  overflow: hidden;
+}
+
+.ep-acc-trigger {
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 20px;
+  background: transparent;
+  border: 0;
+  color: var(--optic-text-primary);
+  font-family: var(--optic-font-sans);
+  font-size: var(--optic-font-body);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ep-acc-trigger:hover {
+  background: var(--optic-surface-hover);
+}
+
+.ep-acc-icon {
+  font-family: var(--optic-font-mono);
+  font-size: 18px;
+  color: var(--optic-accent);
+  flex-shrink: 0;
+  transition: transform var(--optic-dur-normal) var(--optic-ease-cinematic);
+}
+
+.ep-acc-item.is-open .ep-acc-icon {
+  transform: rotate(45deg);
+}
+
+.ep-acc-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows var(--optic-dur-normal) var(--optic-ease-cinematic),
+              opacity var(--optic-dur-exit) var(--optic-ease-exit);
+}
+
+.ep-acc-item.is-open .ep-acc-body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.ep-acc-inner {
+  overflow: hidden;
+}
+
+.ep-acc-inner p {
+  padding: 0 20px 18px;
+}
+
+/* ===== Download Installer Section ===== */
+.ep-download-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 24px;
+  padding: clamp(20px, 3vw, 28px);
+  border-radius: var(--optic-radius-lg);
+  border: 1px solid var(--optic-border);
+  background: var(--optic-surface);
+  box-shadow: var(--optic-elevation-2);
+}
+
+.ep-download-main,
+.ep-download-verify {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ep-download-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ep-dl-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--optic-border);
+  background: var(--optic-surface-hover);
+  color: var(--optic-text-secondary);
+  font-size: var(--optic-font-xs);
+  font-weight: 600;
+}
+
+.ep-download-main h3 {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  word-break: break-word;
+}
+
+.ep-download-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.ep-sha-val {
+  font-family: var(--optic-font-mono);
+  font-size: var(--optic-font-xs);
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+
+/* ===== Act 5: Quick Start Tabs (L-A5) ===== */
+.ep-tabs-card {
+  padding: 22px;
+  border-radius: var(--optic-radius-lg);
+  border: 1px solid var(--optic-border);
+  background: var(--optic-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ep-tab-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid var(--optic-border);
+  padding-bottom: 12px;
+}
+
+.ep-tab {
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: 16px;
+  border-radius: var(--optic-radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--optic-text-secondary);
+  font-size: var(--optic-font-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ep-tab.is-active,
+.ep-tab:hover {
+  color: var(--optic-text-primary);
+  border-color: var(--optic-accent);
+  background: var(--optic-surface-hover);
+}
+
+.ep-tab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ep-tab-panel h3 {
+  font-size: var(--optic-font-h3);
+}
+
+/* ===== Footer ===== */
+.ep-footer {
+  position: relative;
+  z-index: var(--optic-z-base);
+  margin-top: 32px;
+  padding-block: 36px calc(36px + var(--optic-sab));
+  border-top: 1px solid var(--optic-border);
+  background: var(--optic-surface);
+}
+
+.ep-footer-inner {
+  width: min(1240px, 100%);
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 36px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.ep-footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ep-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ep-footer-note {
+  font-family: var(--optic-font-mono);
+  font-size: var(--optic-font-xs);
+  color: var(--optic-text-secondary);
+}
+
+/* ===== Architecture Whitepaper (L-A13 Tufte 3-Column) ===== */
+.ep-tufte-wrap {
+  padding-block: clamp(32px, 5vw, 56px);
+  display: grid;
+  grid-template-columns: 220px minmax(0, 65ch) 280px;
+  gap: clamp(20px, 3vw, 40px);
+  align-items: start;
+  justify-content: center;
+}
+
+.ep-toc {
+  position: sticky;
+  top: 84px;
+  padding: 16px;
+  border-radius: var(--optic-radius-md);
+  border: 1px solid var(--optic-border);
+  background: var(--optic-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ep-toc-title {
+  font-family: var(--optic-font-mono);
+  font-size: var(--optic-font-xs);
+  font-weight: 700;
+  color: var(--optic-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding-bottom: 6px;
+}
+
+.ep-toc a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 8px;
+  border-radius: var(--optic-radius-sm);
+  color: var(--optic-text-secondary);
+  text-decoration: none;
+  font-size: var(--optic-font-sm);
+}
+
+.ep-toc a:hover {
+  color: var(--optic-text-primary);
+  background: var(--optic-surface-hover);
+}
+
+.ep-article {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.ep-article-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--optic-border);
+}
+
+.ep-article-header h1 {
+  font-size: var(--optic-font-h1);
+  line-height: var(--optic-leading-tight);
+}
+
+.ep-doc-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  break-inside: avoid;
+}
+
+.ep-doc-section h2 {
+  font-size: var(--optic-font-h2);
+  line-height: var(--optic-leading-snug);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--optic-border);
+}
+
+.ep-figure {
+  margin: 4px 0 0;
+  border-radius: var(--optic-radius-md);
+  border: 1px solid var(--optic-border);
+  overflow: hidden;
+  background: var(--optic-obsidian-bg);
+}
+
+.ep-figure img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 720 / 420;
+  display: block;
+}
+
+.ep-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--optic-radius-md);
+  border: 1px solid var(--optic-border);
+  background: var(--optic-surface);
+}
+
+.ep-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--optic-font-sm);
+}
+
+.ep-table th,
+.ep-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--optic-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.ep-table th {
+  font-family: var(--optic-font-mono);
+  font-size: var(--optic-font-xs);
+  color: var(--optic-accent);
+  white-space: nowrap;
+}
+
+.ep-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.ep-margin-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ep-sidenote {
+  padding: 14px 16px;
+  border-radius: var(--optic-radius-md);
+  border-left: 3px solid var(--optic-accent);
+  background: var(--optic-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ep-sidenote-title {
+  font-family: var(--optic-font-mono);
+  font-size: var(--optic-font-xs);
+  font-weight: 700;
+  color: var(--optic-accent);
+}
+
+.ep-sidenote p {
+  font-size: var(--optic-font-xs);
+  line-height: 1.6;
+}
+
+/* ===== Responsive Breakpoints ===== */
+@media (max-width: 1200px) {
+  .ep-tufte-wrap {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+  .ep-margin-col {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+
+@media (max-width: 1023px) {
+  .ep-nav,
+  .ep-nav-actions {
+    display: none;
+  }
+  .ep-menu-btn {
+    display: inline-flex;
+  }
+  .ep-hero-grid,
+  .ep-dsl-panel,
+  .ep-download-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ep-tufte-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ep-toc {
+    position: static;
+  }
+}
+
+@media (max-width: 767px) {
+  .ep-bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ep-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ep-btn {
+    width: 100%;
+  }
+  .ep-hero-actions {
+    flex-direction: column;
+  }
+}
+
+/* ===== Reduced Motion (D15) ===== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===== Print Stylesheet (web-and-editorial) ===== */
+@media print {
+  .optic-no-print,
+  .ep-backdrop-grid,
+  .ep-header,
+  .ep-drawer,
+  .ep-drawer-scrim,
+  .ep-toc {
+    display: none !important;
+  }
+  body {
+    background: var(--optic-porcelain-bg) !important;
+    color: var(--optic-porcelain-text) !important;
+  }
+  p, .ep-table td, .ep-sidenote p {
+    color: var(--optic-porcelain-text) !important;
+  }
+  .ep-tufte-wrap {
+    display: block !important;
+    padding: 0 !important;
+  }
+  .ep-doc-section,
+  .ep-figure,
+  .ep-table-wrap,
+  .ep-sidenote {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+}

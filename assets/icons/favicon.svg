@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Evo-Plane Logo">
+  <defs>
+    <linearGradient id="epGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0a0c10"/>
+  <rect x="3" y="3" width="58" height="58" rx="11" fill="none" stroke="url(#epGrad)" stroke-width="2.5"/>
+  <path d="M16 20h15v4H20v6h9v4h-9v6h11v4H16V20z" fill="#f3f4f6"/>
+  <path d="M35 20h8.5c4.6 0 7.5 2.7 7.5 7.2 0 4.6-2.9 7.3-7.5 7.3H39v9.5h-4V20zm4 4v6.6h4.2c2.3 0 3.7-1.2 3.7-3.3 0-2-1.4-3.3-3.7-3.3H39z" fill="#38bdf8"/>
+</svg>

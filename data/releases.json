@@ -1,0 +1,31 @@
+{
+    "version":  "v0.1.0",
+    "releaseDate":  "2026-12-27",
+    "releasePage":  "https://github.com/QQDDTT/Evo-Plane-UI/releases/tag/v0.1.0",
+    "allReleases":  "https://github.com/QQDDTT/Evo-Plane-UI/releases",
+    "checksumsUrl":  "https://github.com/QQDDTT/Evo-Plane-UI/releases/download/v0.1.0/SHA256SUMS.txt",
+    "windowsX64":  {
+                       "fileName":  "evo-plane-v0.1.0-windows-x64.zip",
+                       "url":  "https://github.com/QQDDTT/Evo-Plane-UI/releases/download/v0.1.0/evo-plane-v0.1.0-windows-x64.zip",
+                       "sizeBytes":  12879985,
+                       "sizeLabel":  "12.28 MB",
+                       "sha256":  "b2d56ba818fade7cd751a96a502a918196d7d148f8d7d6ca182c184bd58e1a5c",
+                       "components":  [
+                                          {
+                                              "name":  "evo-plane-desktop.exe",
+                                              "sizeLabel":  "10.24 MB",
+                                              "sha256":  "75e439b477ac5eb8961dfe66c5ae90689e75fdc4b8cfbef84d7e10828934fe34"
+                                          },
+                                          {
+                                              "name":  "evo-plane-core.exe",
+                                              "sizeLabel":  "17.83 MB",
+                                              "sha256":  "646f12d4b2378285d9abcbb43d2febfbfbb4ce69ba413a5c5765e3ac1fca5a44"
+                                          },
+                                          {
+                                              "name":  "epui-cli.exe",
+                                              "sizeLabel":  "7.78 MB",
+                                              "sha256":  "9b8557229050074d9dc8c28da61707e1c37952b467834b9b1ed209415316d7c7"
+                                          }
+                                      ]
+                   }
+}

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" data-optic-theme="obsidian">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Evo-Plane — Technical Architecture Whitepaper</title>
+  <meta name="description" content="Evo-Plane Tufte-style technical architecture reference covering four-layer topology, pure CLI triad, dual-domain media isolation, and circuit breakers.">
+  <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/optic-tokens.css">
+  <link rel="stylesheet" href="./assets/css/portal.css">
+</head>
+<body data-page="architecture">
+  <div class="ep-backdrop-grid" aria-hidden="true"></div>
+
+  <header class="ep-header optic-no-print">
+    <div class="ep-header-inner">
+      <a class="ep-brand" href="./index.html">
+        <img src="./assets/icons/favicon.svg" alt="Evo-Plane" width="28" height="28">
+        <span data-i18n="nav.brand">EVO-PLANE</span>
+      </a>
+
+      <nav class="ep-nav" aria-label="Primary Navigation">
+        <a class="ep-nav-link" href="./index.html" data-i18n="nav.home">Portal</a>
+        <a class="ep-nav-link is-active" href="./architecture.html" data-i18n="nav.whitepaper">Whitepaper</a>
+      </nav>
+
+      <div class="ep-nav-actions">
+        <button type="button" id="ep-print-btn" class="ep-ctrl-btn" data-i18n="arch.printBtn">Print / Save PDF</button>
+        <button type="button" class="ep-ctrl-btn" data-action="toggle-theme" data-i18n="nav.themeToLight">S1 Light</button>
+        <button type="button" class="ep-ctrl-btn" data-action="toggle-lang" data-i18n="nav.langToggle">中文</button>
+        <a class="ep-ctrl-btn" href="https://github.com/QQDDTT/Evo-Plane" target="_blank" rel="noopener noreferrer" data-i18n="nav.github">GitHub</a>
+      </div>
+
+      <button type="button" id="ep-menu-open" class="ep-ctrl-btn ep-menu-btn" data-i18n-aria="nav.menuOpen" aria-label="Open navigation menu">☰</button>
+    </div>
+  </header>
+
+  <div id="ep-drawer-scrim" class="ep-drawer-scrim optic-no-print" aria-hidden="true"></div>
+  <aside id="ep-drawer" class="ep-drawer optic-no-print" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Mobile Navigation">
+    <div class="ep-drawer-head">
+      <span class="ep-mono" data-i18n="nav.brand">EVO-PLANE</span>
+      <button type="button" id="ep-menu-close" class="ep-ctrl-btn" data-i18n-aria="nav.menuClose" aria-label="Close navigation menu">✕</button>
+    </div>
+    <nav class="ep-drawer-links" aria-label="Mobile Links">
+      <a class="ep-nav-link" href="./index.html" data-i18n="nav.home">Portal</a>
+      <a class="ep-nav-link is-active" href="./architecture.html" data-i18n="nav.whitepaper">Whitepaper</a>
+      <a class="ep-nav-link" href="#sec-topology" data-i18n="arch.toc1">1. Four-Layer Topology</a>
+      <a class="ep-nav-link" href="#sec-triad" data-i18n="arch.toc2">2. Pure CLI Agent Triad</a>
+      <a class="ep-nav-link" href="#sec-dual" data-i18n="arch.toc3">3. Dual-Domain Assets</a>
+      <a class="ep-nav-link" href="#sec-breakers" data-i18n="arch.toc4">4. Hard Circuit Breakers</a>
+    </nav>
+    <div class="ep-drawer-controls">
+      <button type="button" class="ep-ctrl-btn" data-action="toggle-theme" data-i18n="nav.themeToLight">S1 Light</button>
+      <button type="button" class="ep-ctrl-btn" data-action="toggle-lang" data-i18n="nav.langToggle">中文</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="ep-container ep-tufte-wrap">
+      <aside class="ep-toc optic-no-print" aria-label="Document Outline">
+        <span class="ep-toc-title" data-i18n="arch.tocTitle">Contents</span>
+        <a href="#sec-topology" data-i18n="arch.toc1">1. Four-Layer Topology</a>
+        <a href="#sec-triad" data-i18n="arch.toc2">2. Pure CLI Agent Triad</a>
+        <a href="#sec-dual" data-i18n="arch.toc3">3. Dual-Domain Assets</a>
+        <a href="#sec-breakers" data-i18n="arch.toc4">4. Hard Circuit Breakers</a>
+        <a href="#sec-gates" data-i18n="arch.toc5">5. Conformance Gates</a>
+        <a href="#sec-index" data-i18n="arch.toc6">6. Specification Index</a>
+      </aside>
+
+      <article class="ep-article">
+        <header class="ep-article-header">
+          <span class="ep-eyebrow" data-i18n="arch.eyebrow">TECHNICAL WHITEPAPER · ARCH-00 TO ARCH-11</span>
+          <h1 data-i18n="arch.title">Evo-Plane System Architecture</h1>
+          <p data-i18n="arch.lead">A Tufte-style specification reference documenting the four-layer control plane, pure CLI agent triad, dual-domain media isolation, circuit breakers, and conformance gates.</p>
+        </header>
+
+        <section id="sec-topology" class="ep-doc-section">
+          <h2 data-i18n="arch.s1Title">1. Four-Layer Control Plane Topology</h2>
+          <p data-i18n="arch.s1P1">Evo-Plane rejects monolithic agent re-implementations. It acts strictly as the operating control plane sitting above mature CLI harnesses and headless DCC executables.</p>
+          <p data-i18n="arch.s1P2">The core server (evo-plane-core.exe) runs purely headless on loopback port :18700 with an isolated static preview server on :18701 for untrusted web-modality artifacts.</p>
+          <figure class="ep-figure">
+            <img src="./assets/images/arch-control-plane.svg" alt="Four-Layer Control Plane Architecture" width="720" height="420" fetchpriority="high">
+          </figure>
+        </section>
+
+        <section id="sec-triad" class="ep-doc-section">
+          <h2 data-i18n="arch.s2Title">2. Pure CLI Triad &amp; Memory Hysteresis</h2>
+          <p data-i18n="arch.s2P1">Intelligence is expressed through versioned role contexts instead of hardcoded LLM SDK orchestration. Nav reads system memory and disk watermarks via ctl, prioritizes workloads using hysteresis, and dispatches Op.</p>
+          <p data-i18n="arch.s2P2">Eval runs strictly in an isolated context and emits structured P0/P1/P2 findings. Evolution proposals execute inside detached git worktree sandboxes through DRAFT → CANARY → ACTIVE.</p>
+          <figure class="ep-figure">
+            <img src="./assets/images/arch-cli-agents.svg" alt="Pure CLI Nav Op Eval Orchestration" width="720" height="420">
+          </figure>
+        </section>
+
+        <section id="sec-dual" class="ep-doc-section">
+          <h2 data-i18n="arch.s3Title">3. Dual-Domain Asset Isolation</h2>
+          <p data-i18n="arch.s3P1">SVG, image, and 3D assets belong to two strictly separated domains with distinct routes, containers, loading overlays, and disposal rules.</p>
+          <figure class="ep-figure">
+            <img src="./assets/images/arch-dual-domain.svg" alt="Dual-Domain Asset Isolation" width="720" height="420">
+          </figure>
+          <div class="ep-table-wrap">
+            <table class="ep-table">
+              <thead>
+                <tr>
+                  <th data-i18n="arch.s3ColDim">Dimension</th>
+                  <th data-i18n="arch.s3ColD1">Domain 1 · Resident UI</th>
+                  <th data-i18n="arch.s3ColD2">Domain 2 · Task Artifacts</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="ep-mono" data-i18n="arch.s3R1Dim">Origin</td>
+                  <td data-i18n="arch.s3R1D1">.epui-pack skins (asset://)</td>
+                  <td data-i18n="arch.s3R1D2">ShowcaseCard / nav.open_artifact</td>
+                </tr>
+                <tr>
+                  <td class="ep-mono" data-i18n="arch.s3R2Dim">Container &amp; Z-Index</td>
+                  <td data-i18n="arch.s3R2D1">#ep-stage-root + .k-loading-modal (260)</td>
+                  <td data-i18n="arch.s3R2D2">ArtifactModal (280) + scoped overlay</td>
+                </tr>
+                <tr>
+                  <td class="ep-mono" data-i18n="arch.s3R3Dim">Security Boundary</td>
+                  <td data-i18n="arch.s3R3D1">Magic bytes, SHA-256, &lt;img&gt; only</td>
+                  <td data-i18n="arch.s3R3D2">Mobile /proxy lock, AbortController, Blob revoke</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="sec-breakers" class="ep-doc-section">
+          <h2 data-i18n="arch.s4Title">4. Five Hard Circuit Breakers (CB-01..05)</h2>
+          <p data-i18n="arch.s4P1">Deterministic server-side guards intercept runaway loops, repeated failures, and budget spikes before they consume host compute or API quota.</p>
+          <div class="ep-table-wrap">
+            <table class="ep-table">
+              <thead>
+                <tr>
+                  <th data-i18n="arch.cbColId">ID</th>
+                  <th data-i18n="arch.cbColName">Guard</th>
+                  <th data-i18n="arch.cbColAction">Fail-Closed Behavior</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="ep-mono">CB-01</td>
+                  <td data-i18n="arch.cb1Name">Retry / Fix Round Cap</td>
+                  <td data-i18n="arch.cb1Action">Incrementally locks task to SUSPENDED_FOR_HUMAN.</td>
+                </tr>
+                <tr>
+                  <td class="ep-mono">CB-02</td>
+                  <td data-i18n="arch.cb2Name">Daily i64 Budget Cap</td>
+                  <td data-i18n="arch.cb2Action">Atomic ledger trips immediately at micro-cent cap.</td>
+                </tr>
+                <tr>
+                  <td class="ep-mono">CB-03</td>
+                  <td data-i18n="arch.cb3Name">Host Memory Pressure</td>
+                  <td data-i18n="arch.cb3Action">Hysteresis downgrades background workers.</td>
+                </tr>
+                <tr>
+                  <td class="ep-mono">CB-04</td>
+                  <td data-i18n="arch.cb4Name">UI Quarantine Guard</td>
+                  <td data-i18n="arch.cb4Action">Rolls back and quarantines broken .epui packs.</td>
+                </tr>
+                <tr>
+                  <td class="ep-mono">CB-05</td>
+                  <td data-i18n="arch.cb5Name">Evolution Write Gate</td>
+                  <td data-i18n="arch.cb5Action">Blocks prompt-injection patterns and validates runner args.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="sec-gates" class="ep-doc-section">
+          <h2 data-i18n="arch.s5Title">5. Multi-Layer Conformance Gates</h2>
+          <p data-i18n="arch.s5P1">Every change passes Rust 4-Crate tests, Clippy with zero warnings, 22 JS runtime/DSL tests, Release smoke E2E, and Optic-Resonance dual-gate audits across desktop, tablet touch, and mobile viewports.</p>
+        </section>
+
+        <section id="sec-index" class="ep-doc-section">
+          <h2 data-i18n="arch.s6Title">6. Specification Index (ARCH-00..11)</h2>
+          <div class="ep-table-wrap">
+            <table class="ep-table">
+              <thead>
+                <tr>
+                  <th data-i18n="arch.specColId">Doc</th>
+                  <th data-i18n="arch.specColTopic">Scope</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="ep-mono">ARCH-00</td><td data-i18n="arch.spec00">Console benchmark &amp; reference analysis</td></tr>
+                <tr><td class="ep-mono">ARCH-01</td><td data-i18n="arch.spec01">System architecture &amp; control plane design</td></tr>
+                <tr><td class="ep-mono">ARCH-02</td><td data-i18n="arch.spec02">Event stream (10 namespaces) &amp; artifact contracts</td></tr>
+                <tr><td class="ep-mono">ARCH-03</td><td data-i18n="arch.spec03">Multimodal UI hotload &amp; MCP software gateway</td></tr>
+                <tr><td class="ep-mono">ARCH-04</td><td data-i18n="arch.spec04">Tech stack, workspace topology &amp; static-dynamic split</td></tr>
+                <tr><td class="ep-mono">ARCH-05</td><td data-i18n="arch.spec05">UI hotload security &amp; 4D controlled evolution</td></tr>
+                <tr><td class="ep-mono">ARCH-06</td><td data-i18n="arch.spec06">Domain model &amp; ubiquitous language</td></tr>
+                <tr><td class="ep-mono">ARCH-07</td><td data-i18n="arch.spec07">Complete REST/SSE API reference &amp; contract</td></tr>
+                <tr><td class="ep-mono">ARCH-08</td><td data-i18n="arch.spec08">Evo-UI Open Presentation DSL &amp; dual-domain spec</td></tr>
+                <tr><td class="ep-mono">ARCH-09</td><td data-i18n="arch.spec09">Evo-UI testing &amp; conformance plan</td></tr>
+                <tr><td class="ep-mono">ARCH-10</td><td data-i18n="arch.spec10">Cross-platform player deployment strategy</td></tr>
+                <tr><td class="ep-mono">ARCH-11</td><td data-i18n="arch.spec11">Nav orchestration &amp; resource priority matrix</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </article>
+
+      <aside class="ep-margin-col" aria-label="Architecture Margin Notes">
+        <div class="ep-sidenote">
+          <span class="ep-sidenote-title" data-i18n="arch.s1NoteTitle">ADR-01 // Static-Dynamic Split</span>
+          <p data-i18n="arch.s1Note">Zero Docker at runtime. Rust builds isolate to %LOCALAPPDATA%\Evo-Plane\cargo-target.</p>
+        </div>
+        <div class="ep-sidenote">
+          <span class="ep-sidenote-title" data-i18n="arch.s2NoteTitle">Context-First Rule</span>
+          <p data-i18n="arch.s2Note">Role prompts live in assets/roles/*.md with declarative driver manifests in assets/drivers/*.driver.json.</p>
+        </div>
+        <div class="ep-sidenote">
+          <span class="ep-sidenote-title" data-i18n="arch.s3NoteTitle">Safety Ceiling</span>
+          <p data-i18n="arch.s3Note">core.confirm_gate holds z-index: 300 with inert background locking.</p>
+        </div>
+        <div class="ep-sidenote">
+          <span class="ep-sidenote-title" data-i18n="arch.s4NoteTitle">No Silent Fallbacks</span>
+          <p data-i18n="arch.s4Note">Every tripped breaker emits a typed EventEnvelopeV1 under guard.* and persists to SQLite WAL.</p>
+        </div>
+        <div class="ep-sidenote">
+          <span class="ep-sidenote-title" data-i18n="arch.s5NoteTitle">Target Metrics</span>
+          <p data-i18n="arch.s5Note">static-audit.ps1 -Strict: 0 FAIL / 0 WARN · base-probe.js: pass:true · CLS: 0 · INP &lt;= 200ms.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="ep-footer">
+    <div class="ep-footer-inner">
+      <div class="ep-footer-col">
+        <span class="ep-mono" data-i18n="nav.brand">EVO-PLANE</span>
+        <p data-i18n="footer.tagline">Contract-first personal multimodal AI control plane.</p>
+        <span class="ep-footer-note" data-i18n="footer.secNote">Zero secrets in repo · Pure static portal ready for GitHub Pages + Cloudflare CDN.</span>
+      </div>
+      <div class="ep-footer-col">
+        <span class="ep-eyebrow" data-i18n="footer.linksTitle">Documentation</span>
+        <div class="ep-footer-links">
+          <a class="ep-ctrl-btn" href="./index.html" data-i18n="nav.home">Portal</a>
+          <a class="ep-ctrl-btn" href="https://github.com/QQDDTT/Evo-Plane" target="_blank" rel="noopener noreferrer" data-i18n="footer.repoLink">GitHub Repository</a>
+        </div>
+        <span class="ep-footer-note" data-i18n="footer.copyright">© 2026 Evo-Plane · Evotensor Proprietary &amp; Confidential</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./assets/js/portal.js"></script>
+</body>
+</html>

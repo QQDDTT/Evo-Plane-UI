@@ -1,0 +1,67 @@
+[
+  {
+    "id": "factory-minimal",
+    "name": "factory-minimal",
+    "tier": "T1",
+    "capabilities": ["2d_ui"],
+    "viewports": "Desktop / Tablet / Mobile",
+    "source": "assets/ui/packs/factory-minimal.epui",
+    "summary": {
+      "en": "Ultra-lightweight offline fallback pack (< 128 KB). Zero external assets, instant recovery on Ctrl+Alt+R.",
+      "zh-CN": "超轻量离线兜底包（< 128 KB），零外部二进制依赖，Ctrl+Alt+R 毫秒级安全恢复。"
+    },
+    "code": "package \"factory-minimal\" version \"1.0.0\" {\n  requires_api: \"v1\"\n  capabilities: [\"2d_ui\"]\n}\n\ntokens {\n  bg: #090D16\n  surface: #111827\n  accent: #38BDF8\n  warn: #F59E0B\n}\n\nroot layout: row background: tokens.bg {\n  col id: \"left_rail\" width: 240px\n    @viewport(mobile: hidden) {\n    @for (s in $state.session.list, key: s.session_id) {\n      button s.project_name on click: nav.select_session(s.session_id)\n    }\n  }\n  col id: \"main_stage\" flex: 1 {\n    @when ($state.attention.pending_gates > 0) {\n      button \"⛨ ✓\" on click: core.confirm_gate($state.attention.first_gate_id)\n    }\n  }\n}"
+  },
+  {
+    "id": "ctk-02-glass-studio",
+    "name": "ctk-02-glass-studio",
+    "tier": "T1",
+    "capabilities": ["2d_ui", "backdrop_blur"],
+    "viewports": "Desktop / Tablet",
+    "source": "assets/ui/packs/ctk-02-glass-studio.epui",
+    "summary": {
+      "en": "Frosted glass workbench demonstrating reusable @mixin composition, translucent panels, and focused chat flows.",
+      "zh-CN": "磨砂玻璃态工作台，展示 @mixin 混入复用、半透明悬浮面板与专注对话流。"
+    },
+    "code": "package \"ctk-glass-studio\" version \"1.0.0\" {\n  requires_api: \"v1\"\n  capabilities: [\"2d_ui\"]\n}\n\n@mixin glass_card {\n  background: tokens.glass\n  backdrop_blur: 14px\n  border: 1px solid rgba(148, 163, 184, 0.25)\n  radius: 14px\n}\n\nroot layout: row background: tokens.bg {\n  col id: \"sessions_col\" width: 230px @viewport(mobile: hidden) {\n    panel use: @mixin.glass_card flex: 1 {\n      @for (s in $state.session.list, key: s.session_id) {\n        button s.project_name on click: nav.select_session(s.session_id)\n      }\n    }\n  }\n}"
+  },
+  {
+    "id": "ctk-03-live2d-companion",
+    "name": "ctk-03-live2d-companion",
+    "tier": "T2",
+    "capabilities": ["2d_ui", "2d_live2d"],
+    "viewports": "Desktop / Tablet / Mobile",
+    "source": "assets/ui/packs/ctk-03-live2d-companion.epui",
+    "summary": {
+      "en": "2D animated companion pack binding Live2D models on T3/T2 with mandatory T1 sprite fallback.",
+      "zh-CN": "2D 动态伴生体样式包，在 T3/T2 绑定 Live2D 模型并在 T1 自动降级为轻量静态立绘。"
+    },
+    "code": "package \"ctk-live2d-companion\" version \"1.0.0\" {\n  requires_api: \"v1\"\n  capabilities: [\"2d_ui\", \"2d_live2d\"]\n}\n\nroot layout: stack background: tokens.bg {\n  @tier(high) {\n    stage2d id: \"l2d_high\" fill: true {\n      live2d src: \"asset://live2d/aria.model3.json\" align: bottom_left\n    }\n  }\n  @tier(low) {\n    stage2d id: \"l2d_low\" fill: true {\n      sprite src: \"asset://2d/aria_bust.webp\" align: bottom_right\n    }\n  }\n}"
+  },
+  {
+    "id": "aria-companion-3d",
+    "name": "aria-companion-3d",
+    "tier": "T3",
+    "capabilities": ["2d_ui", "2d_live2d", "3d_vrm", "particles"],
+    "viewports": "Desktop / Tablet / Mobile",
+    "source": "assets/ui/packs/aria-companion-3d.epui",
+    "summary": {
+      "en": "Flagship 3D VRM companion with WebGL2 MToon shading, bone-anchored approval HUD, state machine, and T2/T1 degradation.",
+      "zh-CN": "旗舰 3D VRM 虚拟伴生体，内置 MToon 着色、头部骨骼锚点审批 HUD、表情动作状态机与 T2/T1 降级链。"
+    },
+    "code": "scene3d id: \"main_stage\" fill: true {\n  camera fov: 32 pos: [0, 1.42, 2.35] look_at: [0, 1.32, 0]\n  avatar id: \"aria\" format: \"vrm\" src: \"asset://models/aria.vrm\" {\n    shader: \"mtoon\"\n    look_at: pointer(weight: 0.35)\n    states from: $state.session.active.status {\n      \"running\" => { motion: \"asset://anim/typing.vrma\", expr: { focused: 0.85 } }\n    }\n    override when: $state.attention.pending_gates > 0 {\n      expr: { surprised: 0.5, serious: 0.8 }\n    }\n  }\n}\nhud anchor: scene3d(\"main_stage\").bone(\"aria\", \"head\") + [220px, -24px] {\n  button \"⛨ ✓\" on click: core.confirm_gate($state.attention.first_gate_id)\n}"
+  },
+  {
+    "id": "ctk-05-mobile-pocket",
+    "name": "ctk-05-mobile-pocket",
+    "tier": "T1",
+    "capabilities": ["2d_ui"],
+    "viewports": "Mobile 393×852",
+    "source": "assets/ui/packs/ctk-05-mobile-pocket.epui",
+    "summary": {
+      "en": "Single-column pocket console optimized for thumb reach (>= 44px touch targets) and /proxy-only bandwidth safety.",
+      "zh-CN": "单列口袋指挥台，专为单手拇指热区（>= 44px）与移动端仅拉取 /proxy 轻量副本优化。"
+    },
+    "code": "package \"ctk-mobile-pocket\" version \"1.0.0\" {\n  requires_api: \"v1\"\n  capabilities: [\"2d_ui\"]\n}\n\nroot layout: col background: tokens.bg padding: 12px {\n  row justify: space_between {\n    text $state.session.active.title | fallback(\"Pocket\")\n    badge $state.session.active.status\n  }\n  scroll flex: 1 {\n    @for (msg in $state.session.messages, key: msg.message_id) {\n      card kind: msg.card_kind data: msg\n    }\n  }\n  row {\n    input bind: $local.draft placeholder: \">_\"\n    button \"➤\" on click: $api.sessions.send($local.draft, \"auto\")\n  }\n}"
+  }
+]

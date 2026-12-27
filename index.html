@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" data-optic-theme="obsidian">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Evo-Plane — Personal Multimodal AI Control Plane</title>
+  <meta name="description" content="Contract-first personal multimodal AI control plane with pure CLI agent orchestration, headless MCP software gateway, and open 2D/3D Evo-UI DSL.">
+  <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/optic-tokens.css">
+  <link rel="stylesheet" href="./assets/css/portal.css">
+</head>
+<body data-page="home">
+  <div class="ep-backdrop-grid" aria-hidden="true"></div>
+
+  <header class="ep-header optic-no-print">
+    <div class="ep-header-inner">
+      <a class="ep-brand" href="./index.html">
+        <img src="./assets/icons/favicon.svg" alt="Evo-Plane" width="28" height="28">
+        <span data-i18n="nav.brand">EVO-PLANE</span>
+      </a>
+
+      <nav class="ep-nav" aria-label="Primary Navigation">
+        <a class="ep-nav-link" href="#download" data-i18n="nav.download">Download</a>
+        <a class="ep-nav-link" href="#pillars" data-i18n="nav.overview">Architecture</a>
+        <a class="ep-nav-link" href="#dsl" data-i18n="nav.dsl">Evo-UI DSL</a>
+        <a class="ep-nav-link" href="#security" data-i18n="nav.security">Guardrails</a>
+        <a class="ep-nav-link" href="#quickstart" data-i18n="nav.quickstart">Quick Start</a>
+        <a class="ep-nav-link" href="./architecture.html" data-i18n="nav.whitepaper">Whitepaper</a>
+      </nav>
+
+      <div class="ep-nav-actions">
+        <button type="button" class="ep-ctrl-btn" data-action="toggle-theme" data-i18n="nav.themeToLight">S1 Light</button>
+        <button type="button" class="ep-ctrl-btn" data-action="toggle-lang" data-i18n="nav.langToggle">中文</button>
+        <a class="ep-ctrl-btn" href="https://github.com/QQDDTT/Evo-Plane" target="_blank" rel="noopener noreferrer" data-i18n="nav.github">GitHub</a>
+      </div>
+
+      <button type="button" id="ep-menu-open" class="ep-ctrl-btn ep-menu-btn" data-i18n-aria="nav.menuOpen" aria-label="Open navigation menu">☰</button>
+    </div>
+  </header>
+
+  <div id="ep-drawer-scrim" class="ep-drawer-scrim optic-no-print" aria-hidden="true"></div>
+  <aside id="ep-drawer" class="ep-drawer optic-no-print" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Mobile Navigation">
+    <div class="ep-drawer-head">
+      <span class="ep-mono" data-i18n="nav.brand">EVO-PLANE</span>
+      <button type="button" id="ep-menu-close" class="ep-ctrl-btn" data-i18n-aria="nav.menuClose" aria-label="Close navigation menu">✕</button>
+    </div>
+    <nav class="ep-drawer-links" aria-label="Mobile Links">
+      <a class="ep-nav-link" href="#download" data-i18n="nav.download">Download</a>
+      <a class="ep-nav-link" href="#pillars" data-i18n="nav.overview">Architecture</a>
+      <a class="ep-nav-link" href="#dsl" data-i18n="nav.dsl">Evo-UI DSL</a>
+      <a class="ep-nav-link" href="#security" data-i18n="nav.security">Guardrails</a>
+      <a class="ep-nav-link" href="#quickstart" data-i18n="nav.quickstart">Quick Start</a>
+      <a class="ep-nav-link" href="./architecture.html" data-i18n="nav.whitepaper">Whitepaper</a>
+    </nav>
+    <div class="ep-drawer-controls">
+      <button type="button" class="ep-ctrl-btn" data-action="toggle-theme" data-i18n="nav.themeToLight">S1 Light</button>
+      <button type="button" class="ep-ctrl-btn" data-action="toggle-lang" data-i18n="nav.langToggle">中文</button>
+      <a class="ep-ctrl-btn" href="https://github.com/QQDDTT/Evo-Plane" target="_blank" rel="noopener noreferrer" data-i18n="nav.github">GitHub</a>
+    </div>
+  </aside>
+
+  <main>
+    <section class="ep-hero">
+      <div class="ep-container ep-hero-grid">
+        <div class="ep-hero-copy">
+          <span class="ep-eyebrow" data-i18n="hero.eyebrow">HEADLESS RUST CONTROL PLANE · OPEN PRESENTATION DSL</span>
+          <h1 data-i18n="hero.title">Command Every Agent Without Rebuilding the Loop</h1>
+          <p data-i18n="hero.subtitle">Evo-Plane is a contract-first personal multimodal AI control plane. It wraps pure CLI agent harnesses, headless MCP software, typed artifact previews, and a hot-loadable 2D/3D DSL inside one zero-runtime Rust binary.</p>
+          <div class="ep-hero-actions">
+            <a id="ep-hero-download-btn" class="ep-btn ep-btn-primary" href="#download" data-i18n="hero.ctaDownload">Download Windows Installer</a>
+            <a class="ep-btn" href="./architecture.html" data-i18n="hero.ctaPrimary">Explore Architecture</a>
+            <a class="ep-btn" href="#dsl" data-i18n="hero.ctaSecondary">Try .epui Gallery</a>
+          </div>
+          <div class="ep-metrics">
+            <div class="ep-metric-card">
+              <span class="ep-metric-val" data-i18n="hero.metricBinaryVal">19.2 MB</span>
+              <span class="ep-metric-label" data-i18n="hero.metricBinary">Single Binary</span>
+            </div>
+            <div class="ep-metric-card">
+              <span class="ep-metric-val" data-i18n="hero.metricRoutesVal">106</span>
+              <span class="ep-metric-label" data-i18n="hero.metricRoutes">Frozen API Routes</span>
+            </div>
+            <div class="ep-metric-card">
+              <span class="ep-metric-val" data-i18n="hero.metricBreakersVal">5</span>
+              <span class="ep-metric-label" data-i18n="hero.metricBreakers">Circuit Breakers</span>
+            </div>
+            <div class="ep-metric-card">
+              <span class="ep-metric-val" data-i18n="hero.metricCspVal">0</span>
+              <span class="ep-metric-label" data-i18n="hero.metricCsp">Inline Script CSP</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ep-diag-card">
+          <div class="ep-diag-tabs" role="group" aria-label="Architecture Diagram Views">
+            <button type="button" class="ep-diag-tab is-active" data-diag-idx="0" aria-pressed="true" data-i18n="hero.diagTab1">Control Plane</button>
+            <button type="button" class="ep-diag-tab" data-diag-idx="1" aria-pressed="false" data-i18n="hero.diagTab2">CLI Triad</button>
+            <button type="button" class="ep-diag-tab" data-diag-idx="2" aria-pressed="false" data-i18n="hero.diagTab3">Dual Domain</button>
+          </div>
+          <div class="ep-diag-stage">
+            <img id="ep-hero-diag-img" class="ep-diag-img" src="./assets/images/arch-control-plane.svg" alt="Evo-Plane Architecture Diagram" width="720" height="420" fetchpriority="high">
+          </div>
+          <p id="ep-hero-diag-cap" class="ep-diag-caption" data-i18n="hero.diagCap1">ARCH-01 · Pure headless Rust core (:18700) + isolated preview (:18701) serving cross-platform Evo-UI Player clients.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="ep-section">
+      <div class="ep-container">
+        <div class="ep-section-head">
+          <span class="ep-eyebrow" data-i18n="download.eyebrow">OFFICIAL RELEASE · GITHUB RELEASES</span>
+          <h2 data-i18n="download.title">Download Evo-Plane Installer</h2>
+          <p data-i18n="download.lead">Zero-runtime Windows x64 portable bundle — extract and run Start-EvoPlane.bat with automatic local token bootstrap and SHA-256 verification.</p>
+        </div>
+
+        <div class="ep-download-card">
+          <div class="ep-download-main">
+            <div class="ep-download-badges">
+              <span id="ep-dl-version" class="ep-pillar-tag">v0.1.0</span>
+              <span class="ep-dl-pill" data-i18n="download.platformBadge">Windows 10/11 x64 · Portable Zip</span>
+              <span id="ep-dl-date" class="ep-dl-pill ep-mono">2026-12-27</span>
+            </div>
+            <h3 id="ep-dl-filename" class="ep-mono">evo-plane-v0.1.0-windows-x64.zip</h3>
+            <p data-i18n="download.bundleDesc">Includes standalone evo-plane-desktop.exe (with embedded Evo-UI Player &amp; 5 official .epui packs), headless evo-plane-core.exe, epui-cli.exe, and one-click Start-EvoPlane.bat.</p>
+
+            <div class="ep-download-actions">
+              <a id="ep-dl-primary-link" class="ep-btn ep-btn-primary" href="https://github.com/QQDDTT/Evo-Plane-UI/releases/download/v0.1.0/evo-plane-v0.1.0-windows-x64.zip" rel="noopener noreferrer">
+                <span data-i18n="download.downloadBtn">Download Installer</span>
+                <span id="ep-dl-size" class="ep-mono">(12.28 MB)</span>
+              </a>
+              <a id="ep-dl-checksums-link" class="ep-btn" href="https://github.com/QQDDTT/Evo-Plane-UI/releases/download/v0.1.0/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer" data-i18n="download.checksumsBtn">SHA256SUMS.txt</a>
+              <a id="ep-dl-release-link" class="ep-btn" href="https://github.com/QQDDTT/Evo-Plane-UI/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer" data-i18n="download.releaseNotesBtn">Release Page</a>
+            </div>
+          </div>
+
+          <div class="ep-download-verify">
+            <div class="ep-meta-list">
+              <div class="ep-meta-row">
+                <span class="ep-meta-key" data-i18n="download.shaLabel">SHA-256 Digest</span>
+                <span id="ep-dl-sha" class="ep-meta-val ep-sha-val">b2d56ba818fade7cd751a96a502a918196d7d148f8d7d6ca182c184bd58e1a5c</span>
+              </div>
+              <div class="ep-meta-row">
+                <span class="ep-meta-key" data-i18n="download.contentsLabel">Included Binaries</span>
+                <span id="ep-dl-components" class="ep-meta-val">evo-plane-desktop.exe · evo-plane-core.exe · epui-cli.exe</span>
+              </div>
+            </div>
+
+            <div class="ep-code-shell">
+              <div class="ep-code-bar">
+                <span data-i18n="download.verifyTitle">PowerShell SHA-256 Verification</span>
+                <button type="button" id="ep-dl-copy-verify" class="ep-code-copy" data-i18n="download.copyVerify">Copy Verify Cmd</button>
+              </div>
+              <pre class="ep-code-pre"><code id="ep-dl-verify-code">Get-FileHash .\evo-plane-v0.1.0-windows-x64.zip -Algorithm SHA256</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pillars" class="ep-section">
+      <div class="ep-container">
+        <div class="ep-section-head">
+          <span class="ep-eyebrow" data-i18n="pillars.eyebrow">CORE CAPABILITIES</span>
+          <h2 data-i18n="pillars.title">Four Architectural Pillars</h2>
+          <p data-i18n="pillars.lead">Built to keep the control plane small, auditable, and immutable while leaving visual presentation 100% open.</p>
+        </div>
+        <div class="ep-bento">
+          <div class="ep-bento-slot">
+            <article class="ep-pillar-card">
+              <span class="ep-pillar-tag" data-i18n="pillars.p1Tag">PURE CLI TRIAD</span>
+              <h3 data-i18n="pillars.p1Title">Nav / Op / Eval Orchestration</h3>
+              <p data-i18n="pillars.p1Desc">Zero embedded LLM SDK. Nav dispatches evo-plane-core ctl based on host RAM pressure; Op executes workspace tasks; Eval audits independently with P0/P1/P2 findings.</p>
+            </article>
+          </div>
+          <div class="ep-bento-slot">
+            <article class="ep-pillar-card">
+              <span class="ep-pillar-tag" data-i18n="pillars.p2Tag">FAIL-CLOSED CONTRACTS</span>
+              <h3 data-i18n="pillars.p2Title">Immutable Schemas &amp; Hard Breakers</h3>
+              <p data-i18n="pillars.p2Desc">Draft 2020-12 JSON Schemas freeze 10 SSE namespaces and typed artifacts. Five circuit breakers (CB-01..05) and an i64 budget ledger cap runaway loops.</p>
+            </article>
+          </div>
+          <div class="ep-bento-slot">
+            <article class="ep-pillar-card">
+              <span class="ep-pillar-tag" data-i18n="pillars.p3Tag">DUAL-DOMAIN MEDIA</span>
+              <h3 data-i18n="pillars.p3Title">Resident Assets vs. Task Artifacts</h3>
+              <p data-i18n="pillars.p3Desc">Hot-loaded .epui skins render on the main stage (z: 260 modal). Task deliverables open in a scoped ArtifactModal (z: 280), with mobile hard-locked to /proxy.</p>
+            </article>
+          </div>
+          <div class="ep-bento-slot">
+            <article class="ep-pillar-card">
+              <span class="ep-pillar-tag" data-i18n="pillars.p4Tag">HEADLESS MCP</span>
+              <h3 data-i18n="pillars.p4Title">6-State Software Gateway</h3>
+              <p data-i18n="pillars.p4Desc">Manages headless Blender, Unity, and ffmpeg under Win32 Job Objects with KILL_ON_JOB_CLOSE, SHA-256 verification, and 200-line ACI log compression.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dsl" class="ep-section">
+      <div class="ep-container">
+        <div class="ep-section-head">
+          <span class="ep-eyebrow" data-i18n="dsl.eyebrow">OPEN PRESENTATION LAYER</span>
+          <h2 data-i18n="dsl.title">Evo-UI DSL Hot-Load Gallery</h2>
+          <p data-i18n="dsl.lead">Freeze the API protocol once; swap entire frontends — from minimalist terminals to 3D VRM companions — from a single deterministic IR.</p>
+        </div>
+
+        <div class="ep-gallery-controls">
+          <div id="ep-pack-rail" class="ep-gallery-rail" role="group" aria-label="Official EPUI Packs"></div>
+          <div class="ep-gallery-step-btns">
+            <button type="button" id="ep-pack-prev" class="ep-ctrl-btn" data-i18n="dsl.prevBtn">Prev</button>
+            <button type="button" id="ep-pack-next" class="ep-ctrl-btn" data-i18n="dsl.nextBtn">Next</button>
+          </div>
+        </div>
+
+        <div class="ep-dsl-panel">
+          <div class="ep-dsl-meta">
+            <h3 id="ep-dsl-name">factory-minimal</h3>
+            <p id="ep-dsl-summary">Ultra-lightweight offline fallback pack.</p>
+            <div class="ep-meta-list">
+              <div class="ep-meta-row">
+                <span class="ep-meta-key" data-i18n="dsl.capsLabel">Capabilities</span>
+                <span id="ep-dsl-caps" class="ep-meta-val">2d_ui</span>
+              </div>
+              <div class="ep-meta-row">
+                <span class="ep-meta-key" data-i18n="dsl.vpLabel">Viewports</span>
+                <span id="ep-dsl-vp" class="ep-meta-val">Desktop / Tablet / Mobile</span>
+              </div>
+              <div class="ep-meta-row">
+                <span class="ep-meta-key" data-i18n="dsl.sourceLabel">Source</span>
+                <span id="ep-dsl-source" class="ep-meta-val">assets/ui/packs/factory-minimal.epui</span>
+              </div>
+            </div>
+            <div class="ep-tier-strip">
+              <span class="ep-meta-key" data-i18n="dsl.tierLabel">Hardware Tier Policy</span>
+              <div class="ep-tier-badge" data-tier-item="T3" data-i18n="dsl.tier3">T3 · Full WebGL2 / VRM 3D</div>
+              <div class="ep-tier-badge" data-tier-item="T2" data-i18n="dsl.tier2">T2 · 2D Live2D / Spine</div>
+              <div class="ep-tier-badge" data-tier-item="T1" data-i18n="dsl.tier1">T1 · Lightweight 2D Fallback</div>
+            </div>
+          </div>
+
+          <div class="ep-code-shell">
+            <div class="ep-code-bar">
+              <span id="ep-dsl-file">factory-minimal.epui</span>
+              <button type="button" id="ep-dsl-copy" class="ep-code-copy" data-i18n="dsl.copyBtn">Copy .epui</button>
+            </div>
+            <pre class="ep-code-pre"><code id="ep-dsl-code"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="security" class="ep-section">
+      <div class="ep-container">
+        <div class="ep-section-head">
+          <span class="ep-eyebrow" data-i18n="security.eyebrow">BOUNDARIES &amp; TRUST</span>
+          <h2 data-i18n="security.title">Zero-Trust Guardrails by Design</h2>
+          <p data-i18n="security.lead">Expand each architectural boundary to inspect how Evo-Plane separates presentation freedom from operational sovereignty.</p>
+        </div>
+
+        <div class="ep-accordion">
+          <div class="ep-acc-item is-open">
+            <button type="button" class="ep-acc-trigger" aria-expanded="true">
+              <span data-i18n="security.a1Title">Fixed API Kernel vs. Open .epui Presentation</span>
+              <span class="ep-acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="ep-acc-body">
+              <div class="ep-acc-inner">
+                <p data-i18n="security.a1Body">The backend exposes frozen REST/SSE routes with zero embedded HTML. Any .epui-pack can freely redefine layouts, tokens, animations, and 2D/3D characters.</p>
+              </div>
+            </div>
+          </div>
+          <div class="ep-acc-item">
+            <button type="button" class="ep-acc-trigger" aria-expanded="false">
+              <span data-i18n="security.a2Title">Resident UI Assets vs. Task Operation Artifacts</span>
+              <span class="ep-acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="ep-acc-body">
+              <div class="ep-acc-inner">
+                <p data-i18n="security.a2Body">UI skins load onto #ep-stage-root using a reference-counted modal (z: 260). Task deliverables load inside ArtifactModal (z: 280) with AbortController cleanup.</p>
+              </div>
+            </div>
+          </div>
+          <div class="ep-acc-item">
+            <button type="button" class="ep-acc-trigger" aria-expanded="false">
+              <span data-i18n="security.a3Title">Profile A (Lightweight) vs. Profile B (Container Build)</span>
+              <span class="ep-acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="ep-acc-body">
+              <div class="ep-acc-inner">
+                <p data-i18n="security.a3Body">Compilation and tests run inside pinned containers or isolated %LOCALAPPDATA% target directories. Runtime deploys as a single native binary with zero Docker requirement.</p>
+              </div>
+            </div>
+          </div>
+          <div class="ep-acc-item">
+            <button type="button" class="ep-acc-trigger" aria-expanded="false">
+              <span data-i18n="security.a4Title">Unforgeable 1.5s Hold-to-Confirm Safety Gate</span>
+              <span class="ep-acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="ep-acc-body">
+              <div class="ep-acc-inner">
+                <p data-i18n="security.a4Body">High-risk approvals cannot be bypassed by any UI pack. Every approval goes through core.confirm_gate (z: 300) with inert background locking and 1500ms hold verification.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart" class="ep-section">
+      <div class="ep-container">
+        <div class="ep-section-head">
+          <span class="ep-eyebrow" data-i18n="quickstart.eyebrow">DEPLOY &amp; VERIFY</span>
+          <h2 data-i18n="quickstart.title">Quick Start</h2>
+          <p data-i18n="quickstart.lead">Launch locally with native PowerShell scripts — no global runtimes or long-running cloud services required.</p>
+        </div>
+
+        <div class="ep-tabs-card">
+          <div class="ep-tab-row" role="tablist" aria-label="Deployment Workflows">
+            <button type="button" role="tab" class="ep-tab is-active" data-cmd-tab="win" aria-selected="true" data-i18n="quickstart.tabWin">Windows Single Binary</button>
+            <button type="button" role="tab" class="ep-tab" data-cmd-tab="build" aria-selected="false" data-i18n="quickstart.tabBuild">Container / Release Build</button>
+            <button type="button" role="tab" class="ep-tab" data-cmd-tab="mobile" aria-selected="false" data-i18n="quickstart.tabMobile">Mobile Pair Auth</button>
+          </div>
+          <div class="ep-tab-panel" role="tabpanel">
+            <h3 id="ep-cmd-title">1. Bootstrap secrets &amp; launch desktop control plane</h3>
+            <p id="ep-cmd-desc">Initialize %USERPROFILE%\.secrets\Evo-Plane\.env and start the desktop shell.</p>
+            <div class="ep-code-shell">
+              <div class="ep-code-bar">
+                <span>powershell</span>
+                <button type="button" id="ep-cmd-copy" class="ep-code-copy" data-i18n="quickstart.copyCmd">Copy</button>
+              </div>
+              <pre class="ep-code-pre"><code id="ep-cmd-code"></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ep-footer">
+    <div class="ep-footer-inner">
+      <div class="ep-footer-col">
+        <span class="ep-mono" data-i18n="nav.brand">EVO-PLANE</span>
+        <p data-i18n="footer.tagline">Contract-first personal multimodal AI control plane.</p>
+        <span class="ep-footer-note" data-i18n="footer.secNote">Zero secrets in repo · Pure static portal ready for GitHub Pages + Cloudflare CDN.</span>
+      </div>
+      <div class="ep-footer-col">
+        <span class="ep-eyebrow" data-i18n="footer.linksTitle">Documentation</span>
+        <div class="ep-footer-links">
+          <a class="ep-ctrl-btn" href="./architecture.html" data-i18n="footer.archLink">Technical Whitepaper</a>
+          <a class="ep-ctrl-btn" href="https://github.com/QQDDTT/Evo-Plane" target="_blank" rel="noopener noreferrer" data-i18n="footer.repoLink">GitHub Repository</a>
+        </div>
+        <span class="ep-footer-note" data-i18n="footer.copyright">© 2026 Evo-Plane · Evotensor Proprietary &amp; Confidential</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./assets/js/portal.js"></script>
+</body>
+</html>

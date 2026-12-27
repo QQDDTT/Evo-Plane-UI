@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img" aria-label="Evo-UI Dual-Domain Asset Separation and Z-Index Layers">
+  <defs>
+    <radialGradient id="bgDual" cx="50%" cy="15%" r="75%">
+      <stop offset="0%" stop-color="#122130"/>
+      <stop offset="100%" stop-color="#0a0c10"/>
+    </radialGradient>
+    <marker id="arrSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"/>
+    </marker>
+  </defs>
+
+  <rect width="720" height="420" rx="16" fill="url(#bgDual)"/>
+  <rect x="20" y="18" width="256" height="26" rx="13" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.4)"/>
+  <text x="148" y="35" text-anchor="middle" fill="#e0f2fe" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">ARCH-08 §2.1 // DUAL DOMAIN</text>
+  <text x="700" y="35" text-anchor="end" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">STRICT ISOLATION · ZERO INLINE SVG</text>
+
+  <rect x="28" y="64" width="318" height="252" rx="12" fill="rgba(17,24,39,0.9)" stroke="rgba(56,189,248,0.55)" stroke-width="1.5"/>
+  <text x="48" y="92" fill="#38bdf8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600">DOMAIN 1 // RESIDENT UI ASSETS</text>
+  <text x="48" y="112" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11">Hot-loaded .epui-pack skins &amp; companion models</text>
+
+  <rect x="48" y="128" width="278" height="42" rx="8" fill="#0f172a" stroke="rgba(56,189,248,0.3)"/>
+  <text x="64" y="147" fill="#f1f5f9" font-family="JetBrains Mono, monospace" font-size="10">/v1/ui/versions/{vid}/assets/*</text>
+  <text x="64" y="162" fill="#94a3b8" font-family="Inter, sans-serif" font-size="10">asset:// · Magic bytes + SHA-256</text>
+
+  <line x1="187" y1="170" x2="187" y2="196" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrSky)"/>
+
+  <rect x="48" y="198" width="278" height="46" rx="8" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.45)"/>
+  <text x="64" y="218" fill="#e0f2fe" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600">#ep-stage-root  (z: 1..80)</text>
+  <text x="64" y="234" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">scene3d · stage2d · img (no inline SVG)</text>
+
+  <rect x="48" y="256" width="278" height="44" rx="8" fill="rgba(15,23,42,0.95)" stroke="rgba(56,189,248,0.65)" stroke-dasharray="4 3"/>
+  <text x="64" y="275" fill="#7dd3fc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="600">.k-loading-modal  (z-index: 260)</text>
+  <text x="64" y="290" fill="#94a3b8" font-family="Inter, sans-serif" font-size="10">Ref-counted · scaleX GPU progress</text>
+
+  <rect x="374" y="64" width="318" height="252" rx="12" fill="rgba(17,24,39,0.9)" stroke="rgba(168,85,247,0.55)" stroke-width="1.5"/>
+  <text x="394" y="92" fill="#c084fc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600">DOMAIN 2 // TASK ARTIFACTS</text>
+  <text x="394" y="112" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11">ShowcaseCard &amp; nav.open_artifact deliverables</text>
+
+  <rect x="394" y="128" width="278" height="42" rx="8" fill="#0f172a" stroke="rgba(168,85,247,0.35)"/>
+  <text x="410" y="147" fill="#f1f5f9" font-family="JetBrains Mono, monospace" font-size="10">/v1/artifacts/{id}/proxy  |  :18701</text>
+  <text x="410" y="162" fill="#94a3b8" font-family="Inter, sans-serif" font-size="10">Mobile hard-locked to /proxy (no /source)</text>
+
+  <line x1="533" y1="170" x2="533" y2="196" stroke="#a855f7" stroke-width="1.8" marker-end="url(#arrViolet)"/>
+
+  <rect x="394" y="198" width="278" height="46" rx="8" fill="rgba(168,85,247,0.14)" stroke="rgba(168,85,247,0.5)"/>
+  <text x="410" y="218" fill="#f3e8ff" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600">ArtifactModal  (z-index: 280)</text>
+  <text x="410" y="234" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">Preserves main stage · Blob URL cleanup</text>
+
+  <rect x="394" y="256" width="278" height="44" rx="8" fill="rgba(15,23,42,0.95)" stroke="rgba(168,85,247,0.65)" stroke-dasharray="4 3"/>
+  <text x="410" y="275" fill="#d8b4fe" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="600">.k-artifact-loading (scoped)</text>
+  <text x="410" y="290" fill="#94a3b8" font-family="Inter, sans-serif" font-size="10">AbortController on close · zero bleed</text>
+
+  <rect x="28" y="336" width="664" height="58" rx="12" fill="rgba(245,158,11,0.11)" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="52" y="362" fill="#fde68a" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600">core.confirm_gate  (z-index: 300)  //  UNFORGEABLE SAFETY CEILING</text>
+  <text x="52" y="381" fill="#f3f4f6" font-family="Inter, sans-serif" font-size="11">Always above both asset domains · inert background lock · 1.5s hold-to-confirm · Escape closes top layer only</text>
+</svg>
