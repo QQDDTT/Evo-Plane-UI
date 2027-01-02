@@ -1,0 +1,31 @@
+{
+    "version":  "v0.1.0",
+    "releaseDate":  "2027-01-02",
+    "releasePage":  "https://github.com/QQDDTT/Evo-Plane-UI/releases/tag/v0.1.0",
+    "allReleases":  "https://github.com/QQDDTT/Evo-Plane-UI/releases",
+    "checksumsUrl":  "https://github.com/QQDDTT/Evo-Plane-UI/releases/download/v0.1.0/SHA256SUMS.txt",
+    "windowsX64":  {
+                       "fileName":  "evo-plane-v0.1.0-windows-x64-setup.exe",
+                       "url":  "https://github.com/QQDDTT/Evo-Plane-UI/releases/download/v0.1.0/evo-plane-v0.1.0-windows-x64-setup.exe",
+                       "sizeBytes":  20728943,
+                       "sizeLabel":  "19.77 MB",
+                       "sha256":  "e1c9c44eae0ab6b8e2deb52c4b1a30cad3377c229f48a288c39a4e1bea2ca863",
+                       "components":  [
+                                          {
+                                              "name":  "evo-plane-desktop.exe",
+                                              "sizeLabel":  "15.47 MB",
+                                              "sha256":  "1e4cd83d52b8896cc85ab919348c077aca7a09173eb556c13bb2770f3c6628f6"
+                                          },
+                                          {
+                                              "name":  "evo-plane-core.exe",
+                                              "sizeLabel":  "20.35 MB",
+                                              "sha256":  "1c0ece2ec5cd06c3a543dbd759786151fe562ff3aed4c54b122a4d78b5f6831b"
+                                          },
+                                          {
+                                              "name":  "evo-plane-setup.exe",
+                                              "sizeLabel":  "13.22 MB",
+                                              "sha256":  "fdb6df022f6b51930a6c5b6a040737e5922732eec9f0dfa31d1453c4c1fd23bc"
+                                          }
+                                      ]
+                   }
+}

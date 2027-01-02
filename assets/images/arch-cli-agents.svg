@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img" aria-label="Evo-Plane Pure CLI Nav Op Eval Orchestration">
+  <defs>
+    <radialGradient id="bgCli" cx="50%" cy="20%" r="72%">
+      <stop offset="0%" stop-color="#17192d"/>
+      <stop offset="100%" stop-color="#0a0c10"/>
+    </radialGradient>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrPurp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <rect width="720" height="420" rx="16" fill="url(#bgCli)"/>
+  <g stroke="rgba(148,163,184,0.08)" stroke-width="1">
+    <path d="M0 84H720M0 168H720M0 252H720M0 336H720"/>
+    <path d="M120 0V420M240 0V420M360 0V420M480 0V420M600 0V420"/>
+  </g>
+
+  <rect x="20" y="18" width="236" height="26" rx="13" fill="rgba(168,85,247,0.16)" stroke="rgba(168,85,247,0.45)"/>
+  <text x="138" y="35" text-anchor="middle" fill="#f3e8ff" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600">ARCH-11 // PURE CLI TRIAD</text>
+  <text x="700" y="35" text-anchor="end" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">CONTEXT-FIRST · ZERO LLM SDK</text>
+
+  <rect x="34" y="92" width="186" height="190" rx="12" fill="rgba(17,24,39,0.9)" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="52" y="108" width="66" height="22" rx="11" fill="rgba(56,189,248,0.2)"/>
+  <text x="85" y="123" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600">NAV</text>
+  <text x="127" y="152" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="700">Orchestrator</text>
+  <text x="127" y="172" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">assets/roles/nav.md</text>
+  <text x="46" y="200" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10.2">• N1 Advisor / N2 Pilot / N3 Cmd</text>
+  <text x="46" y="220" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10.2">• Runs ctl &amp; Auto-Relay (cap 8)</text>
+  <text x="46" y="240" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10.2">• Checks RAM / disk hysteresis</text>
+  <text x="46" y="260" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10.2">• Instant pause &amp; INV-08 guard</text>
+
+  <rect x="267" y="92" width="186" height="190" rx="12" fill="rgba(17,24,39,0.9)" stroke="#10b981" stroke-width="1.5"/>
+  <rect x="285" y="108" width="56" height="22" rx="11" fill="rgba(16,185,129,0.2)"/>
+  <text x="313" y="123" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600">OP</text>
+  <text x="360" y="152" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="700">Workspace Operator</text>
+  <text x="360" y="172" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">Native agy cli (raw prompt)</text>
+  <text x="279" y="200" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10.2">• 1:1 native agy cli flags</text>
+  <text x="279" y="220" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10.2">• default / plan / accept / auto</text>
+  <text x="279" y="240" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10.2">• Emits typed artifacts &amp; GLB</text>
+  <text x="279" y="260" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10.2">• ACI logs &lt;= 200 lines</text>
+
+  <rect x="500" y="92" width="186" height="190" rx="12" fill="rgba(17,24,39,0.9)" stroke="#a855f7" stroke-width="1.5"/>
+  <rect x="518" y="108" width="66" height="22" rx="11" fill="rgba(168,85,247,0.22)"/>
+  <text x="551" y="123" text-anchor="middle" fill="#e9d5ff" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600">EVAL</text>
+  <text x="593" y="152" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="700">Independent Critic</text>
+  <text x="593" y="172" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">assets/roles/eval.md</text>
+  <text x="512" y="200" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">• E1 Manual / E2 Watch / E3 Patrol</text>
+  <text x="512" y="220" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">• Readonly (--mode plan --sandbox)</text>
+  <text x="512" y="240" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">• Async 202 · P0 / P1 / P2 findings</text>
+  <text x="512" y="260" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">• T0-T3 gates · worktree CANARY</text>
+
+  <line x1="220" y1="186" x2="265" y2="186" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+  <text x="242" y="176" text-anchor="middle" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9">dispatch</text>
+
+  <line x1="453" y1="186" x2="498" y2="186" stroke="#10b981" stroke-width="2.2" marker-end="url(#arrGreen)"/>
+  <text x="475" y="176" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="9">verify</text>
+
+  <path d="M 593 282 L 593 330 L 127 330 L 127 284" fill="none" stroke="#a855f7" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrPurp)"/>
+  <rect x="245" y="314" width="230" height="30" rx="15" fill="#111827" stroke="rgba(168,85,247,0.5)"/>
+  <text x="360" y="333" text-anchor="middle" fill="#e9d5ff" font-family="JetBrains Mono, monospace" font-size="10">FTS5 Failure Memory + Skill Evolution</text>
+
+  <rect x="34" y="362" width="652" height="36" rx="10" fill="rgba(15,23,42,0.86)" stroke="rgba(245,158,11,0.35)"/>
+  <text x="360" y="384" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="10">Memory Pressure Hysteresis: GREEN -&gt; YELLOW -&gt; ORANGE -&gt; RED (tighten fast, recover slow)</text>
+</svg>
